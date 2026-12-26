@@ -1,2 +1,2 @@
-# sales_lakehouse-
+# sales_lakehouse
 Databricks learning ptoject
