@@ -9,7 +9,12 @@ resources:
 
       configuration:
         landing_path: /Volumes/${var.catalog}/${resources.schemas.bronze.name}/${resources.volumes.landing.name}
+        silver_schema: ${var.catalog}.${resources.schemas.silver.name}   # silver tables are saved here
 
-      libraries:                       # SQL files the pipeline runs
+      libraries:                       # files the pipeline runs
         - file:
             path: ../src/pipeline/bronze.sql
+        - file:
+            path: ../src/pipeline/silver_orders.py
+        - file:
+            path: ../src/pipeline/silver_customers.sql
