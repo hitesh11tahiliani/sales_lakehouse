@@ -3,6 +3,10 @@ resources:
     sales_job:
       name: sales_lakehouse_job    # dev target deploys this as "[dev] sales_lakehouse_job"
 
+      parameters:
+        - name: batch              # which batch of files to create: 1 or 2
+          default: "1"
+
       tasks:
         - task_key: generate_files
           environment_key: default # uses the environment defined below
@@ -11,6 +15,8 @@ resources:
             parameters:
               - --landing-path
               - /Volumes/${var.catalog}/${resources.schemas.bronze.name}/${resources.volumes.landing.name}
+              - --batch
+              - "{{job.parameters.batch}}"
 
       environments:                # Python setup for serverless compute
         - environment_key: default
