@@ -1,0 +1,18 @@
+resources:
+  jobs:
+    sales_job:
+      name: sales_lakehouse_job    # dev target deploys this as "[dev] sales_lakehouse_job"
+
+      tasks:
+        - task_key: generate_files
+          environment_key: default # uses the environment defined below
+          spark_python_task:
+            python_file: ../src/generate_files.py
+            parameters:
+              - --landing-path
+              - /Volumes/${var.catalog}/${resources.schemas.bronze.name}/${resources.volumes.landing.name}
+
+      environments:                # Python setup for serverless compute
+        - environment_key: default
+          spec:
+            environment_version: "4"
