@@ -1,0 +1,15 @@
+resources:
+  pipelines:
+    sales_pipeline:
+      name: sales_lakehouse_pipeline   # dev target deploys this as "[dev] sales_lakehouse_pipeline"
+      catalog: ${var.catalog}
+      schema: ${resources.schemas.bronze.name}   # tables are saved here by default
+      serverless: true
+      continuous: false                # runs once and stops, does not stay on
+
+      configuration:
+        landing_path: /Volumes/${var.catalog}/${resources.schemas.bronze.name}/${resources.volumes.landing.name}
+
+      libraries:                       # SQL files the pipeline runs
+        - file:
+            path: ../src/pipeline/bronze.sql

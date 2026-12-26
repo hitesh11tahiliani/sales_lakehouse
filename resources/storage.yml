@@ -1,0 +1,24 @@
+resources:
+  schemas:
+    bronze:
+      catalog_name: ${var.catalog}
+      name: bronze                 # dev target deploys this as dev_bronze
+      comment: Raw sales data, stored as ingested
+
+    silver:
+      catalog_name: ${var.catalog}
+      name: silver
+      comment: Cleaned and validated sales data
+
+    gold:
+      catalog_name: ${var.catalog}
+      name: gold
+      comment: Business-level sales tables for reporting
+
+  volumes:
+    landing:
+      catalog_name: ${var.catalog}
+      schema_name: ${resources.schemas.bronze.name}   # follows the dev prefix, creates the schema first
+      name: landing
+      volume_type: MANAGED
+      comment: Drop zone for raw source files
